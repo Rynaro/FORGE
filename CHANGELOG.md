@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.12.0] — 2026-12-16 — Ignis
+
+The member ID changes from `forge` to `ignis`. The FORGE methodology and authority are unchanged. Existing handoffs remain readable.
+
 ## [1.11.0] — 2026-08-18 — Self-contained EIIS v3 package
 
 ### Changed

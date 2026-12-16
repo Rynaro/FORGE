@@ -3,7 +3,7 @@
   "message_id": "<UUIDv4-or-v7>",
   "thread_id":  "<inherited-from-incoming-reasoning-request>",
   "parent_id":  "<message_id-of-incoming-reasoning-request>",
-  "from": { "eidolon": "forge",       "version": "1.10.0" },
+  "from": { "eidolon": "ignis",       "version": "1.12.0" },
   "to":   { "eidolon": "<requester>", "version": "<requester-version>" },
   "performative": "PROPOSE",
   "edge_origin": "roster",
@@ -11,7 +11,7 @@
   "artifact": {
     "kind": "reasoning-report",
     "schema_version": "1.0",
-    "path": ".eidolons/forge/output/reasoning-report-<thread-id>.md",
+    "path": ".eidolons/ignis/output/reasoning-report-<thread-id>.md",
     "sha256": "<lowercase-hex-64>",
     "size_bytes": 0
   },

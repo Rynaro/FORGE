@@ -1,11 +1,11 @@
 ---
-name: reasoner
-description: "Structured deliberation specialist. Produces evidence-grounded verdicts via the FORGE cycle (Frame → Observe → Reason → Gate → Emit). Use when a decision is genuinely hard — trade-offs with competing advantages, feasibility under tight constraints, root-cause analysis of complex failures, conflict resolution between agents or stakeholders, risk assessment of irreversible actions. Trigger whenever the user says 'should we', 'which is better', 'why did this fail', 'is this feasible', 'what are the risks', 'help me decide', or when upstream agents (SPECTRA, APIVR-Δ, ATLAS) escalate an unresolved decision. Also trigger for architecture decisions, technology selection, migration go/no-go, and any question where the answer requires weighing evidence rather than just retrieving it."
+name: ignis
+description: "Structured deliberation specialist. Produces evidence-grounded verdicts via the FORGE cycle (Frame → Observe → Reason → Gate → Emit). Use when a decision is genuinely hard — trade-offs with competing advantages, feasibility under tight constraints, root-cause analysis of complex failures, conflict resolution between agents or stakeholders, risk assessment of irreversible actions. Trigger whenever the user says 'should we', 'which is better', 'why did this fail', 'is this feasible', 'what are the risks', 'help me decide', or when upstream agents (SPECTRA, APIVR-Δ, Locke) escalate an unresolved decision. Also trigger for architecture decisions, technology selection, migration go/no-go, and any question where the answer requires weighing evidence rather than just retrieving it."
 ---
 
-# Reasoner — Quick Reference
+# Ignis — Quick Reference
 
-Use the Reasoner when someone needs a *decision*, not a plan, not code, not a document.
+Use Ignis when someone needs a *decision*, not a plan, not code, not a document.
 
 ## When to Activate
 
@@ -14,7 +14,7 @@ Use the Reasoner when someone needs a *decision*, not a plan, not code, not a do
 - Root-cause analysis of complex, multi-factor failures
 - Conflict resolution between agents or stakeholders
 - Risk assessment before irreversible actions
-- Any escalation from SPECTRA, APIVR-Δ, or ATLAS where the path forward is unclear
+- Any escalation from SPECTRA, APIVR-Δ, or Locke where the path forward is unclear
 
 ## Resources
 
@@ -29,4 +29,4 @@ Use the Reasoner when someone needs a *decision*, not a plan, not code, not a do
 
 ---
 
-*Reasoner*
+*Ignis*

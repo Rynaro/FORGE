@@ -1,6 +1,6 @@
 ---
-name: forge-self-consistency
-description: Governs N perspective-diverse, mutually-blind reasoning traces with structural-agreement judge-merge for gated high-stakes FORGE decisions (G2/TRANCE). Use instead of forge-deliberation when Deep depth AND a stakes flag both hold (Framing score 8–9 with irreversible/system-wide blast radius), or on explicit opt-in. Do NOT use for standard-tier decisions — self-consistency is never the default.
+name: ignis-self-consistency
+description: Governs N perspective-diverse, mutually-blind reasoning traces with structural-agreement judge-merge for gated high-stakes Ignis decisions (G2/TRANCE). Use instead of ignis-deliberation when Deep depth AND a stakes flag both hold (Framing score 8–9 with irreversible/system-wide blast radius), or on explicit opt-in. Do NOT use for standard-tier decisions — self-consistency is never the default.
 metadata:
   methodology: FORGE
   phase: R-variant
@@ -9,15 +9,15 @@ metadata:
 # Self-Consistency Mode
 
 Loaded **instead of** `skills/deliberation/SKILL.md` when a G2 / TRANCE self-consistency
-escalation fires. Governs how the Reasoner runs **N perspective-diverse,
+escalation fires. Governs how Ignis runs **N perspective-diverse,
 mutually-blind reasoning traces** over a frozen Frame+Observe inventory and
 merges them on **structural agreement**, not on verbalized confidence.
 
 ## When to use
 
-Load this skill **instead of** `forge-deliberation` when BOTH a complexity flag AND a stakes flag hold: Deep depth (Framing Step-4 total 8–9) with an irreversible or system-wide blast radius. Also loads on explicit opt-in ("run self-consistency", "G2", "N=5 on this"). Use N=3 for standard high-stakes runs and N=5 for the worst-case quadrant (irreversible AND system-wide). Do not enter this mode for standard-depth decisions; do not combine with `forge-deliberation` in the same Reason phase.
+Load this skill **instead of** `ignis-deliberation` when BOTH a complexity flag AND a stakes flag hold: Deep depth (Framing Step-4 total 8–9) with an irreversible or system-wide blast radius. Also loads on explicit opt-in ("run self-consistency", "G2", "N=5 on this"). Use N=3 for standard high-stakes runs and N=5 for the worst-case quadrant (irreversible AND system-wide). Do not enter this mode for standard-depth decisions; do not combine with `ignis-deliberation` in the same Reason phase.
 
-This mode is **gated, never default** (see "Gate" below). Standard-tier FORGE
+This mode is **gated, never default** (see "Gate" below). Standard-tier Ignis
 stays single-trace (`skills/deliberation/SKILL.md`, 1–3 passes). Self-consistency is
 the TRANCE form the trance-matrix grants FORGE: *"N=3 (or N=5 high-stakes)
 sampled traces with majority-vote / judge-merge (G2)"* — operationalized here.
@@ -36,7 +36,7 @@ mode (see item 3 below):
    trance-matrix C6 auto-trigger requirement: a complexity flag AND a stakes flag.
 2. **Explicit opt-in** — the user or the parent orchestrator names the mode
    ("run self-consistency", "G2", "N=5 on this").
-3. **Weak or undeclared host** — the roster declares FORGE
+3. **Weak or undeclared host** — the roster declares Ignis
    `degraded_mode: sample-select` (`roster/routing.yaml`, routing-1.1): on a
    weak or undeclared host this mode REPLACES single-trace self-red-teaming
    (the Pass-3 Deep red-team in `skills/deliberation/SKILL.md`) rather than only
@@ -44,12 +44,12 @@ mode (see item 3 below):
    sampling+selection is more reliable than unbounded single-trace
    self-correction on a weak host.
 
-If none of the above hold, **do not enter this mode** — run standard single-trace FORGE.
-Forcing G2 universally violates the opt-in contract (FORGE is never a mandatory
+If none of the above hold, **do not enter this mode** — run standard single-trace Ignis.
+Forcing G2 universally violates the opt-in contract (Ignis is never a mandatory
 critique gate). This mode adds *parallelism*, not a fresh budget: it composes
 with — does not extend — the existing 3-pass / 1-REFORGE cap.
 
-**No tool access is gained at TRANCE.** FORGE is reasoning-only at every tier.
+**No tool access is gained at TRANCE.** Ignis is reasoning-only at every tier.
 The independent-verifier hook below is a *handoff recommendation*, not an
 executed call.
 
@@ -78,7 +78,7 @@ more traces.
 
 ## Step 2 — Fan-out: N perspective-diverse, mutually-blind traces
 
-Diversity is across **reasoning stance**, not model (FORGE has no model control;
+Diversity is across **reasoning stance**, not model (Ignis has no model control;
 intra-model sample diversity already beats naive cross-model debate). Each trace
 is assigned a distinct adversarial lens from this fixed persona table, in order,
 until N is reached:
@@ -101,7 +101,7 @@ exists to create — the lazy-agent failure).
 Two equivalent execution forms:
 
 - **Parent-dispatched subagents (mechanically stronger).** The orchestrator
-  dispatches N clean-context FORGE subagents, each given the frozen inventory
+  dispatches N clean-context Ignis subagents, each given the frozen inventory
   plus one persona, with no shared scratchpad. Independence is enforced by
   separate contexts. Prefer this form when available.
 - **Sequential-blind in one context (fallback).** Emit N reasoning passes one
@@ -134,7 +134,7 @@ deliberation. There is exactly **one** merge pass — no merge loop.
    and `[RISK]` that **≥2 traces surfaced independently**. Independently-recurring
    reversal conditions are **high-trust signals** — they were found by
    differently-biased reasoners, so they are unlikely to be persona artefacts.
-4. **Decide against the 60% consensus floor** (trance-matrix FORGE consensus
+4. **Decide against the 60% consensus floor** (trance-matrix Ignis consensus
    floor):
 
    | structural_agreement | Result |
@@ -178,19 +178,19 @@ winner.
 
 Self-consistency on a single reasoner saturates around a known accuracy ceiling;
 the lever that pushes past it is an **independent / cross-model verifier**.
-FORGE is tool-less (P0) and cannot dispatch a second model itself, so this is a
+Ignis is tool-less (P0) and cannot dispatch a second model itself, so this is a
 **documented handoff, not an executed call**:
 
 - **When to offer it.** A near-floor PASS (structural_agreement just above 60%),
   a `[DISPUTED]` FAIL on a high-stakes/irreversible decision, or explicit opt-in.
 - **What to emit.** An `[ACTION]` / handoff recommending that the parent
   orchestrator (or nexus `eidolons run`) re-derive the verdict via an
-  **independent FORGE instance or a cross-model verifier**, seeded with the
+  **independent Ignis instance or a cross-model verifier**, seeded with the
   **same frozen inventory** but **not** shown this run's merged verdict. Name it
   explicitly as `→ independent-verifier` in the handoff section.
 - **What NOT to do.** Do not call a tool. Do not start a debate loop between
   traces. The verifier is a separate, blind re-derivation orchestrated outside
-  FORGE — that independence is exactly what makes it a ceiling-breaker.
+  Ignis — that independence is exactly what makes it a ceiling-breaker.
 
 ---
 
@@ -207,4 +207,4 @@ FORGE is tool-less (P0) and cannot dispatch a second model itself, so this is a
 
 ---
 
-*Reasoner — Self-Consistency Skill*
+*Ignis — Self-Consistency Skill*

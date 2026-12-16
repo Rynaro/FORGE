@@ -1,21 +1,21 @@
 ---
-name: forge-verify-incoming
-description: Blocking receiver integrity gate for inbound ECL hand-offs to FORGE (ECL §6.2.2). Use automatically when reading any upstream artefact that carries a sibling `.envelope.json` — verifies `verify_pass` trace event keyed by `message_id` before processing the payload. Refuses and returns control to the orchestrator on integrity mismatch, missing event, schema violation, or undeclared edge. Do not use for artefacts without a sibling envelope.
+name: ignis-verify-incoming
+description: Blocking receiver integrity gate for inbound ECL hand-offs to Ignis (ECL §6.2.2). Use automatically when reading any upstream artefact that carries a sibling `.envelope.json` — verifies `verify_pass` trace event keyed by `message_id` before processing the payload. Refuses and returns control to the orchestrator on integrity mismatch, missing event, schema violation, or undeclared edge. Do not use for artefacts without a sibling envelope.
 metadata:
   methodology: FORGE
   phase: F
 ---
 
-# Verify-Incoming Skill — FORGE (blocking, symmetric)
+# Verify-Incoming Skill — Ignis (blocking, symmetric)
 
-Loaded when reading any upstream artefact handed off to FORGE that carries a sibling `.envelope.json`. Blocking receiver integrity gate (ECL §6.2.2).
+Loaded when reading any upstream artefact handed off to Ignis that carries a sibling `.envelope.json`. Blocking receiver integrity gate (ECL §6.2.2).
 
 ## When to use
 
-Load this skill automatically when the Reasoner reads any upstream artefact at path `P` AND a sibling `${P%.*}.envelope.json` exists. The skill enforces the blocking integrity gate: a `verify_pass` trace event keyed by `message_id` MUST be on record before processing begins. On any integrity or contract failure, the skill REFUSES and returns control to the orchestrator. If no `.envelope.json` sibling exists, skip silently.
+Load this skill automatically when Ignis reads any upstream artefact at path `P` AND a sibling `${P%.*}.envelope.json` exists. The skill enforces the blocking integrity gate: a `verify_pass` trace event keyed by `message_id` MUST be on record before processing begins. On any integrity or contract failure, the skill REFUSES and returns control to the orchestrator. If no `.envelope.json` sibling exists, skip silently.
 
 Receiver-side integrity gate for inbound ECL hand-offs. When an upstream
-artefact arrives with a sibling `.envelope.json`, FORGE MUST NOT process the
+artefact arrives with a sibling `.envelope.json`, Ignis MUST NOT process the
 payload unless its SHA-256 integrity has been **verified and passed**. This is
 the **blocking** posture mandated by ECL §6.2.2 ("a receiver SHALL NOT process a
 payload whose integrity tag does not match"). It is **symmetric**: every Eidolon
@@ -31,9 +31,9 @@ in the roster ships this same gate, so no hand-off edge can silently skip it.
 
 ## Where the cryptographic check runs (and why the receiver only reads)
 
-FORGE's tool surface cannot run the SHA-256 gate itself (receiver Eidolons
+Ignis's tool surface cannot run the SHA-256 gate itself (receiver Eidolons
 have restricted or no Bash). The mechanical check therefore runs **at the
-orchestrator**, once, before FORGE is dispatched:
+orchestrator**, once, before Ignis is dispatched:
 
 ```sh
 # Orchestrator pre-step (host LLM, full Bash) — already shipped in the nexus CLI:
@@ -43,7 +43,7 @@ eidolons run --verify <artefact>.envelope.json --verify-block  # gates the route
 ```
 
 The gate writes a `verify_pass` (or `verify_fail`) trace event keyed by
-`message_id`. FORGE then enforces the result using **only `Read`** — no Bash
+`message_id`. Ignis then enforces the result using **only `Read`** — no Bash
 required:
 
 1. Read `.eidolons/.trace/<thread_id>.jsonl` (the `thread_id` is
@@ -54,7 +54,7 @@ required:
 4. **`verify_fail`, or no matching event** → integrity unconfirmed → **REFUSE**
    (see Failure Mode). Do **not** process the payload.
 
-**Defense-in-depth (optional):** if FORGE's host happens to grant Bash with
+**Defense-in-depth (optional):** if Ignis's host happens to grant Bash with
 `eidolons` on PATH, it MAY independently re-run `eidolons verify-envelope
 <env> --block` and abort on a non-zero exit. The orchestrator pre-verify is the
 contract; self-verification is an additional guard, never a replacement.
@@ -68,7 +68,7 @@ available):
 
 ```
 mcp__crystalium__recall(
-  scope  = { project: <cwd-project>, agent_class_visibility: "forge" },
+  scope  = { project: <cwd-project>, agent_class_visibility: "ignis" },
   query  = <artefact GOAL + from.eidolon + artifact.kind>,
   k      = 5,
   layers = ["semantic", "episodic", "procedural"]
@@ -109,17 +109,19 @@ silently and process normally.
 
 ---
 
-## Inbound edges FORGE accepts
+## Inbound edges Ignis accepts
 
-`to.eidolon` MUST equal `forge`. `from.eidolon` MUST be a declared upstream
+Apply [member IDs](../../SPEC.md#member-ids) to both endpoints for the following checks. Verify the original bytes.
+
+`to.eidolon` MUST equal `ignis`. `from.eidolon` MUST be a declared upstream
 sender. Performative and `artifact.kind` are validated against the ECL inbound
-contract `contracts/<from>-to-forge.yaml` (source of truth); the table below
+contract `contracts/<from>-to-ignis.yaml` (source of truth); the table below
 is the convenience summary:
 
 | from | performative(s) | `artifact.kind` |
 |---|---|---|
-| `atlas`, `spectra`, `apivr`, `idg` | PROPOSE, INFORM | `consultation-request` |
-| `vigil` | PROPOSE, CRITIQUE, INFORM | `root-cause-report` |
+| `locke`, `spectra`, `apivr`, `orran` | PROPOSE, INFORM | `consultation-request` |
+| `nashu` | PROPOSE, CRITIQUE, INFORM | `root-cause-report` |
 
 A hand-off whose `from.eidolon` is not listed, or whose performative /
 `artifact.kind` is not allowed for that edge, is an `UNDECLARED_EDGE` /
@@ -132,9 +134,9 @@ A hand-off whose `from.eidolon` is not listed, or whose performative /
 On **any** integrity or contract failure:
 
 1. Append a `verify_fail` event to `.eidolons/.trace/<thread_id>.jsonl`.
-2. Print to stderr: `[forge-verify-incoming] REFUSE: <FAILURE_CODE> from <from.eidolon>`.
+2. Print to stderr: `[ignis-verify-incoming] REFUSE: <FAILURE_CODE> from <from.eidolon>`.
 3. **Do not process the payload.** Hand control back to the **orchestrator** with
-   a refusal. The orchestrator routes the failure to **VIGIL** (integrity /
+   a refusal. The orchestrator routes the failure to **Nashu** (integrity /
    tamper investigation) or to the **human** — never a silent retry, never a
    silent process-anyway.
 
@@ -154,12 +156,12 @@ envelope is unparseable, use `unknown`.
 
 **verify_pass:**
 ```json
-{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"forge@<version>","performative":"<performative>","integrity_method":"sha256"}
+{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"ignis@<version>","performative":"<performative>","integrity_method":"sha256"}
 ```
 
 **verify_fail:**
 ```json
-{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"forge@<version>","integrity_method":"sha256","verify_failure_code":"<CODE>","decision":"refused"}
+{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"ignis@<version>","integrity_method":"sha256","verify_failure_code":"<CODE>","decision":"refused"}
 ```
 
 ---
@@ -178,4 +180,4 @@ envelope is unparseable, use `unknown`.
 
 ---
 
-*Reasoner — Verify-Incoming Skill (blocking, symmetric, ECL §6.2.2)*
+*Ignis — Verify-Incoming Skill (blocking, symmetric, ECL §6.2.2)*

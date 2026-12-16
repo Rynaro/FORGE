@@ -151,7 +151,7 @@ load helpers.bash
   local first_line
   first_line="$(head -1 "${REPO_ROOT}/skills/checker-handoff/SKILL.md")"
   [[ "$first_line" == "---" ]]
-  grep -q '^name: forge-checker-handoff' "${REPO_ROOT}/skills/checker-handoff/SKILL.md"
+  grep -q '^name: ignis-checker-handoff' "${REPO_ROOT}/skills/checker-handoff/SKILL.md"
   grep -qE '^description: .+' "${REPO_ROOT}/skills/checker-handoff/SKILL.md"
 }
 

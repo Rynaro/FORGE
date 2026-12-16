@@ -1,6 +1,6 @@
 name: Release
 
-# Adopts the eidolons-nexus release-integrity contract for FORGE.
+# Adopts the eidolons-nexus release-integrity contract for Ignis.
 # Reuses the canonical release template from Rynaro/eidolons:
 #   .github/workflows/eidolon-release-template.yml
 #
@@ -16,7 +16,7 @@ name: Release
 # The nexus's Roster Intake workflow then ingests this release and opens a
 # PR against roster/index.yaml that populates versions.releases.<X.Y.Z>.
 #
-# Trigger: workflow_dispatch with a SemVer version input. FORGE has no
+# Trigger: workflow_dispatch with a SemVer version input. Ignis has no
 # repo-root install.manifest.json, so manifest_sha256 will be null in the
 # release manifest (schema-allowed under the current release-integrity
 # contract). Tree, commit, and archive_sha256 are populated.

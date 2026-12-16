@@ -1,14 +1,14 @@
-# Installing FORGE
+# Installing Ignis
 
 ## Through the Eidolons nexus
 
 ```bash
-eidolons add forge
+eidolons add ignis
 eidolons sync
 eidolons harness check
 ```
 
-The nexus installs the canonical package below `.eidolons/forge/`
+The nexus installs the canonical package below `.eidolons/ignis/`
 and owns all Claude Code, Codex, Copilot, Cursor, and OpenCode discovery
 adapters. This repository does not ship vendor-specific copies.
 
@@ -16,7 +16,7 @@ adapters. This repository does not ship vendor-specific copies.
 
 ```bash
 bash install.sh \
-  --target ./.eidolons/forge \
+  --target ./.eidolons/ignis \
   --hosts raw \
   --non-interactive \
   --force

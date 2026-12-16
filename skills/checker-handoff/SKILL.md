@@ -1,15 +1,15 @@
 ---
-name: forge-checker-handoff
-description: Governs the checker-handoff gate for FORGE verdicts that authorize an irreversible action. Use at the end of the Emit phase, after the verdict and recommended action are drafted, to check the recommended action against the five mechanically observable irreversibility trigger markers (deploy/release, destructive migration or data deletion, security-boundary change, external spend/commitment, public communication). On a match, set the emitted reasoning-report's requires_checker flag to true instead of letting the verdict flow straight to execution. Reversible verdicts (no marker match) are unaffected — do not fire this skill for them.
+name: ignis-checker-handoff
+description: Governs the checker-handoff gate for Ignis verdicts that authorize an irreversible action. Use at the end of the Emit phase, after the verdict and recommended action are drafted, to check the recommended action against the five mechanically observable irreversibility trigger markers (deploy/release, destructive migration or data deletion, security-boundary change, external spend/commitment, public communication). On a match, set the emitted reasoning-report's requires_checker flag to true instead of letting the verdict flow straight to execution. Reversible verdicts (no marker match) are unaffected — do not fire this skill for them.
 metadata:
   methodology: FORGE
   phase: E
 ---
 
-# Checker-Handoff Skill — FORGE (maker ≠ checker, additive)
+# Checker-Handoff Skill — Ignis (maker ≠ checker, additive)
 
 Loaded at the tail of the Emit phase, after the verdict and its recommended
-action are drafted but before the envelope is finalized. FORGE's own Gate
+action are drafted but before the envelope is finalized. Ignis's own Gate
 (`skills/verification/SKILL.md`) is a **self-review** pass — sound for most
 verdicts, but not sufficient authority to greenlight an action that cannot be
 undone. This skill is the mechanical trigger that routes those verdicts to a
@@ -49,16 +49,16 @@ that signal; this skill only formalizes the mechanically-observable subset.
 1. **Detect** — After drafting the recommended action, scan it against the
    trigger table above. Zero matches → skip to step 4 (no hop).
 2. **Mark** — On a match, set `requires_checker: true` in the emitted
-   reasoning-report's frontmatter (`schemas/reasoning-report-profile.v1.json`
+   reasoning-report's frontmatter (`schemas/reasoning-report-profile.v2.json`
    `requires_checker` field). Add a `[CHECKER-REQUIRED]` line to the
    verdict's Provenance section naming the fired category and a checker-class
-   hint: **VIGIL** for evidence-based/technical claims (root-cause,
+   hint: **Nashu** for evidence-based/technical claims (root-cause,
    feasibility, reproducibility — claims a second reasoning or investigation
    pass can adjudicate), **human** for judgment calls (organizational,
    strategic, or policy trade-offs no evidence pass resolves). The hint is
    guidance, not a dispatch — see Invariants below.
 3. **Emit unchanged otherwise** — The hop does not add a reasoning pass, does
-   not trigger REFORGE, and does not block emission. FORGE still emits its
+   not trigger REFORGE, and does not block emission. Ignis still emits its
    normal verdict on the normal 1–3 pass / 1-REFORGE budget; `requires_checker`
    is a payload marker, not a refusal.
 4. **Default** — Absent a trigger match, `requires_checker` is `false` (the
@@ -67,16 +67,16 @@ that signal; this skill only formalizes the mechanically-observable subset.
 
 ## Invariants
 
-- **maker(forge) ≠ checker(vigil/human).** FORGE's own Gate is necessary but
+- **maker(ignis) ≠ checker(nashu/human).** Ignis's own Gate is necessary but
   not sufficient authority for an irreversible action. A `requires_checker:
   true` report MUST be reviewed by a distinct party before any action —
-  FORGE never self-certifies past this line.
-- **Tool-less, always.** FORGE holds no tools (P0-1) and does not gain any
+  Ignis never self-certifies past this line.
+- **Tool-less, always.** Ignis holds no tools (P0-1) and does not gain any
   at this hop. The hop is expressed **purely via the emitted-artifact
   marker** (`requires_checker: true` + the `[CHECKER-REQUIRED]` note) —
-  never a tool call, never a direct dispatch to VIGIL or a human. Routing
-  between VIGIL and human is the **orchestrator's** decision, informed by
-  but not bound to FORGE's checker-class hint.
+  never a tool call, never a direct dispatch to Nashu or a human. Routing
+  between Nashu and human is the **orchestrator's** decision, informed by
+  but not bound to Ignis's checker-class hint.
 - **Additive, never blocking.** This hop composes with — does not extend —
   the existing 3-pass / 1-REFORGE cap and does not gate emission. A verdict
   that fails to emit because of this skill is a bug in this skill, not
@@ -95,4 +95,4 @@ false positives erode the signal as much as false negatives.
 
 ---
 
-*Reasoner — Checker-Handoff Skill (maker ≠ checker, additive)*
+*Ignis — Checker-Handoff Skill (maker ≠ checker, additive)*

@@ -1,6 +1,6 @@
 ---
-name: forge-verification
-description: Governs logic verification, evidence coverage, confidence calibration, and the REFORGE protocol during the FORGE Gate phase. Use when the Reasoner enters Phase G to check logical soundness (fallacy scan), verify evidence coverage, assess decision completeness, calibrate the 4-factor confidence score, and decide pass/emit or trigger a single REFORGE revision pass.
+name: ignis-verification
+description: Governs logic verification, evidence coverage, confidence calibration, and the REFORGE protocol during the FORGE Gate phase. Use when Ignis enters Phase G to check logical soundness (fallacy scan), verify evidence coverage, assess decision completeness, calibrate the 4-factor confidence score, and decide pass/emit or trigger a single REFORGE revision pass.
 metadata:
   methodology: FORGE
   phase: G
@@ -8,7 +8,7 @@ metadata:
 
 # Verification Methodology
 
-Loaded during the Gate phase. Governs how the Reasoner validates its own reasoning before emitting a verdict.
+Loaded during the Gate phase. Governs how Ignis validates its own reasoning before emitting a verdict.
 
 ## When to use
 
@@ -148,7 +148,7 @@ When the Gate fails, execute exactly one revision pass:
 
 ### What REFORGE may NOT do:
 - Change the winning hypothesis (if the gate revealed the winner should change, the reasoning was fundamentally flawed — emit with a low confidence and explicit flag)
-- Generate new evidence (the Reasoner doesn't retrieve)
+- Generate new evidence (Ignis doesn't retrieve)
 - Expand scope beyond the framed question
 
 After REFORGE, emit regardless. Flag remaining issues explicitly. The requester needs a verdict, even an imperfect one, more than they need infinite deliberation.
@@ -169,7 +169,7 @@ checklist before emitting:
 6. **Select performative**: `PROPOSE` (default), `CRITIQUE` (REFORGE-reframe path where the question itself is being challenged), `INFORM` (no-action finding — all options equivalent within constraints).
 7. **Append `emit` trace event** to `.eidolons/.trace/<thread_id>.jsonl` per ECL §5.
 8. Validate the sidecar against `schemas/ecl-envelope.v2.json` before writing.
-9. **Set the `ise` block** — `assertion_grade: "self-attested"` (ECL v2.0 §6.5; FORGE's Gate is a self-review pass, not an externally spec-mandated check, so `self-attested` is the honest grade — only a distinct checker per `skills/checker-handoff/SKILL.md` earns `validated`), `provenance.methodology_version` (`forge-<version>`), and `receiver_authorization` (`auto_route: true`, `auto_merge: false`, `auto_deploy: false`).
+9. **Set the `ise` block** — `assertion_grade: "self-attested"` (ECL v2.0 §6.5; Ignis's Gate is a self-review pass, not an externally spec-mandated check, so `self-attested` is the honest grade — only a distinct checker per `skills/checker-handoff/SKILL.md` earns `validated`), `provenance.methodology_version` (`forge-<version>`), and `receiver_authorization` (`auto_route: true`, `auto_merge: false`, `auto_deploy: false`).
 10. **Check the checker-handoff gate** — load `skills/checker-handoff/SKILL.md` and compare the recommended action against its irreversibility trigger table. A match sets the body's `requires_checker` flag to `true`; no match leaves it at the default `false`.
 
 The envelope template is at `schemas/reasoning-report.envelope.json`.
@@ -208,9 +208,9 @@ mcp__crystalium__ingest(
 )
 ```
 
-This records the verdict at T1 with full ECL provenance (`from.eidolon=forge`
+This records the verdict at T1 with full ECL provenance (`from.eidolon=ignis`
 drives tier derivation; `integrity.value` is stored as `provenance.content_hash`).
-Prior verdicts become retrievable by FORGE's Frame-phase `recall` in future sessions.
+Prior verdicts become retrievable by Ignis's Frame-phase `recall` in future sessions.
 
 ### Step 2 — Direct episodic notes (optional)
 
@@ -221,11 +221,11 @@ For notable observations from the deliberation not captured in the verdict body
 mcp__crystalium__commit(
   layer      = "episodic",
   payload    = <observation>,
-  provenance = { author_agent: "forge", decision_type: <type>, project: <cwd-project> }
+  provenance = { author_agent: "ignis", decision_type: <type>, project: <cwd-project> }
 )
 ```
 
-`author_agent` MUST be `"forge"` on every direct commit.
+`author_agent` MUST be `"ignis"` on every direct commit.
 
 ### Step 3 — Session end
 
@@ -240,8 +240,8 @@ completion — not once per pass.
 
 **Graceful skip:** if `mcp__crystalium__*` tools are unavailable (CRYSTALIUM not
 installed), skip all three steps and proceed with the handoff normally. Never
-hard-fail on absent CRYSTALIUM tools. FORGE is EIIS-standalone-conformant.
+hard-fail on absent CRYSTALIUM tools. Ignis is EIIS-standalone-conformant.
 
 ---
 
-*Reasoner — Verification Skill*
+*Ignis — Verification Skill*
