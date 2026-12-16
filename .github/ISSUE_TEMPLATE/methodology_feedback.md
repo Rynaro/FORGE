@@ -1,6 +1,6 @@
 ---
 name: Methodology Feedback
-about: Propose a change or improvement to the Reasoner methodology
+about: Propose a change or improvement to Ignis methodology
 title: "[METHODOLOGY] "
 labels: methodology
 ---
@@ -31,9 +31,9 @@ labels: methodology
 
 ## Impact
 
-- **Breaking?** (Would this break existing Reasoner invocations?)
+- **Breaking?** (Would this break existing Ignis invocations?)
 - **Token cost** (Does this add or remove instructions?)
-- **Scope** (Does this pull any SPECTRA / APIVR-Δ / ATLAS / Scribe responsibilities into the Reasoner?)
+- **Scope** (Does this pull any SPECTRA / APIVR-Δ / Locke / Orran responsibilities into Ignis?)
 
 ## Alternatives Considered
 

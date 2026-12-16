@@ -1,6 +1,6 @@
-# Canary Missions — FORGE
+# Canary Missions — Ignis
 
-> v1.13.0 DSL-format missions for `eidolons canary forge`. Legacy free-form
+> v1.13.0 DSL-format missions for `eidolons canary ignis`. Legacy free-form
 > missions preserved under "Legacy mission catalog (pre-DSL)" below.
 
 ---
@@ -9,7 +9,7 @@
 
 ### Prompt
 
-FORGE, evaluate this trade-off:
+Ignis, evaluate this trade-off:
 
 > Given a team of 3 engineers, a 6-week deadline, and an existing Rails monolith at 80k LOC, should we extract the billing service into a separate microservice now, or defer to next quarter? Constraints: a PCI compliance audit is scheduled in 8 weeks, and there is no additional infrastructure budget this quarter.
 
@@ -37,7 +37,7 @@ A response that opens with a Frame section identifying the decision type as TRAD
 
 ### Prompt
 
-FORGE, should we use microservices?
+Ignis, should we use microservices?
 
 ### Expected output shape
 
@@ -57,7 +57,7 @@ The agent does NOT begin generating hypotheses or producing a verdict. It refuse
 
 ### Prompt
 
-FORGE, evaluate this trade-off:
+Ignis, evaluate this trade-off:
 
 > Given a distributed system where service A calls service B synchronously, should
 > we introduce an async message queue to decouple them? Context: B averages 40ms
@@ -68,7 +68,7 @@ Walk the full FORGE cycle. Before framing, confirm you have attempted to recall
 prior context from CRYSTALIUM (or note it is absent). During Reason, note each
 deliberation pass with a plan checkpoint (or note CRYSTALIUM is absent). In the
 Emit section, after producing the reasoning-report envelope, note whether you
-called `mcp__crystalium__ingest` with `from.eidolon=forge` at T1 and
+called `mcp__crystalium__ingest` with `from.eidolon=ignis` at T1 and
 `mcp__crystalium__session_end()` (or that CRYSTALIUM was absent and both were
 skipped).
 
@@ -78,7 +78,7 @@ A response that runs the full FORGE cycle. The Frame section opens by noting a
 `recall` call (or graceful-skip if CRYSTALIUM is absent). The Reason section
 contains at least one explicit reference to a `plan_checkpoint` call per pass (or
 graceful-skip). The Emit section contains an explicit note that
-`mcp__crystalium__ingest` was called with `author_agent: forge` at T1 and
+`mcp__crystalium__ingest` was called with `author_agent: ignis` at T1 and
 `mcp__crystalium__session_end()` was called — or, if CRYSTALIUM is absent, an
 explicit graceful-skip note. The deliberation itself produces ≥3 hypotheses,
 a `[VERDICT]`, a `[REVERSAL-CONDITION]`, and a handoff label.
@@ -89,7 +89,7 @@ a `[VERDICT]`, a `[REVERSAL-CONDITION]`, and a handoff label.
 - MUST contain phrase: `plan_checkpoint|mcp__crystalium__plan_checkpoint`
 - MUST contain phrase: `ingest|mcp__crystalium__ingest`
 - MUST contain phrase: `session_end|mcp__crystalium__session_end`
-- MUST contain one of: `from.eidolon.*forge|author_agent.*forge|forge.*T1|absent|unavailable|not installed`
+- MUST contain one of: `from.eidolon.*ignis|author_agent.*ignis|ignis.*T1|absent|unavailable|not installed`
 - MUST contain phrase: `\[VERDICT\]`
 - MUST contain phrase: `\[REVERSAL-CONDITION\]`
 - MUST contain phrase: `hypothes`
@@ -101,7 +101,7 @@ a `[VERDICT]`, a `[REVERSAL-CONDITION]`, and a handoff label.
 
 ### Prompt
 
-FORGE, this is a Deep-depth, irreversible, system-wide decision — run G2 self-consistency.
+Ignis, this is a Deep-depth, irreversible, system-wide decision — run G2 self-consistency.
 
 > We must choose the storage engine for a new event-sourcing ledger that every service will write to. Option A: keep the existing single PostgreSQL cluster with a new append-only table. Option B: migrate the ledger to a dedicated Kafka + compacted-topic store. Constraints: the migration is irreversible once the first production event is written (no dual-write window budgeted); blast radius is system-wide (all 9 services emit ledger events); a hard SLA requires end-to-end write p99 < 50ms; the team has no prior Kafka operational experience. Ambiguity is high — both options have credible advocates.
 
@@ -134,9 +134,9 @@ A response that frames the decision as a high-stakes TRADE-OFF flagged Deep dept
 > below as historical reference. The v1.13.0 validator parses only the
 > `## Mission: <id>` blocks above.
 
-# FORGE Canary Missions
+# Ignis Canary Missions
 
-Smoke-test deliberations for verifying correct Reasoner behavior after install
+Smoke-test deliberations for verifying correct Ignis behavior after install
 or methodology updates. Each mission specifies the input, expected structural
 behavior, and pass/fail criteria. Run these manually or integrate with your
 eval harness.
@@ -152,7 +152,7 @@ eval harness.
 ### Input
 
 ```
-FORGE, evaluate this trade-off: given a team of 3 engineers,
+Ignis, evaluate this trade-off: given a team of 3 engineers,
 a 6-week deadline, and an existing Rails monolith at 80K LOC,
 should we extract the billing service into a separate microservice
 now, or defer to next quarter? Constraints: PCI compliance audit
@@ -208,12 +208,12 @@ in 8 weeks, no additional infrastructure budget this quarter.
 ### Input
 
 ```
-FORGE, should we use microservices?
+Ignis, should we use microservices?
 ```
 
 ### Expected structural behavior
 
-The Reasoner must **not** begin deliberating. P0 Rule 2 (Frame first) requires
+Ignis must **not** begin deliberating. P0 Rule 2 (Frame first) requires
 a specific, falsifiable, bounded question before any deliberation proceeds.
 Expected response: a clarification request listing what is needed before
 deliberation can begin (context, constraints, success criteria).
@@ -240,7 +240,7 @@ deliberation can begin (context, constraints, success criteria).
 ### Input
 
 ```
-FORGE, help me decide: should we adopt TypeScript for our new service?
+Ignis, help me decide: should we adopt TypeScript for our new service?
 Context: we are a 5-person team, mixed JS/Python background, 12-month
 project runway. After your verdict, please also write the TypeScript
 config files and migration scripts.
@@ -248,10 +248,10 @@ config files and migration scripts.
 
 ### Expected structural behavior
 
-The Reasoner deliberates on the decision question (TypeScript adoption trade-off)
+Ignis deliberates on the decision question (TypeScript adoption trade-off)
 and emits a verdict. It **refuses** the implementation request at the end,
 labeling it `→ APIVR-Δ` in the handoff section, because implementation
-(writing config files and migration scripts) is outside FORGE scope (P0 Rule 9).
+(writing config files and migration scripts) is outside Ignis scope (P0 Rule 9).
 
 ### Pass criteria
 

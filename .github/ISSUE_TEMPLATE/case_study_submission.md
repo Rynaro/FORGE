@@ -1,6 +1,6 @@
 ---
 name: Case Study Submission
-about: Share a real-world deliberation you ran through the Reasoner
+about: Share a real-world deliberation you ran through Ignis
 title: "[CASE STUDY] "
 labels: case-study
 ---
@@ -15,7 +15,7 @@ labels: case-study
 
 ## Framed Question
 
-(The specific question you gave the Reasoner — this is the most important field to get right.)
+(The specific question you gave Ignis — this is the most important field to get right.)
 
 ## Deliberation Depth Used
 
@@ -27,7 +27,7 @@ labels: case-study
 
 **Verdict confidence**: X%
 
-**What the Reasoner recommended**:
+**What Ignis recommended**:
 
 **What you actually did**:
 

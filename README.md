@@ -1,15 +1,17 @@
-# Reasoner — Structured Deliberation Agent
+# Ignis — Structured Deliberation Agent
 
-**Version:** 1.10.0
+Ignis uses the **FORGE** methodology. Use `ignis` for new installations. The compatible nexus also accepts `forge`.
+
+**Version:** 1.12.0
 
 A standalone specialist agent that produces evidence-grounded verdicts for hard problems through adversarial self-testing.
 
-When your stack can't agree, when the trade-offs aren't obvious, when the root cause is buried under layers of complexity — the Reasoner is the agent you escalate to.
+When your stack can't agree, when the trade-offs aren't obvious, when the root cause is buried under layers of complexity — Ignis is the agent you escalate to.
 
 ## Architecture
 
 ```
-reasoner/
+Ignis/
 ├── install.sh                  # Install into any project
 ├── SPEC.md                     # Full methodology spec (always loaded)
 ├── DESIGN-RATIONALE.md         # Research → design decision mapping
@@ -29,35 +31,15 @@ reasoner/
 
 ### Install into a project
 
-```bash
-git clone https://github.com/Rynaro/reasoner
-bash reasoner/install.sh [target-directory]
-```
-
-Default target: `./.eidolons/forge`. Then point your AI tooling at the installed `SPEC.md`:
-
-| Tooling | How to load |
-|---------|-------------|
-| **Claude Code** | `@.eidolons/forge/SPEC.md` or add to `CLAUDE.md` |
-| **Cursor** | Add path to `.cursorrules` or custom instructions |
-| **Windsurf** | Add path to `.windsurfrules` |
-| **GitHub Copilot** | Place in `.github/agents/` or reference from `AGENTS.md` |
-| **OpenCode** | Place in `.opencode/agents/` |
-| **Raw API / any LLM** | Load `SPEC.md` as the system prompt |
-
-### Alternative: Git submodule
+In a project managed by the Eidolons nexus, run:
 
 ```bash
-git submodule add https://github.com/Rynaro/reasoner .eidolons/forge
+eidolons add ignis
+eidolons sync
 ```
 
-### Alternative: Direct copy
-
-```bash
-cp -r reasoner/ your-project/.eidolons/forge/
-```
-
-All internal paths are relative. Works from any location.
+For a standalone install from [Rynaro/Ignis](https://github.com/Rynaro/Ignis), follow [INSTALL.md](INSTALL.md).
+The default package lives at `.eidolons/ignis/`. Pinned `forge` releases retain their original paths.
 
 ## Decision Types
 
@@ -70,7 +52,7 @@ All internal paths are relative. Works from any location.
 | **constraint-satisfaction** | Finding solutions within multiple interacting constraints |
 | **risk-assessment** | Mapping failure modes and their mitigations |
 
-Custom decision types are supported — the Reasoner builds a skeleton from context when no template matches.
+Custom decision types are supported — Ignis builds a skeleton from context when no template matches.
 
 ## FORGE Cycle
 
@@ -91,11 +73,11 @@ F ──▶ O ──▶ R ──▶ G ──┬──▶ E (gates pass)
 
 **Token-efficient**: Typical working set is ~2,550 tokens (entry point + one skill + one template). Leaves maximum context budget for evidence.
 
-**Deliberation, not retrieval**: The Reasoner reasons from provided context. It does not explore codebases (ATLAS), plan work (SPECTRA), implement (APIVR-Δ), or write documents (Scribe).
+**Deliberation, not retrieval**: Ignis reasons from provided context. It does not explore codebases (Locke), plan work (SPECTRA), implement (APIVR-Δ), or write documents (Orran).
 
 **Bounded deliberation**: 1–3 reasoning passes based on problem complexity. One REFORGE after gate failure, then emit. No unbounded loops.
 
-**Adversarial self-testing**: Every hypothesis undergoes Inversion, Boundary, Pre-Mortem, and Dependency tests. The Reasoner actively tries to break its own conclusions.
+**Adversarial self-testing**: Every hypothesis undergoes Inversion, Boundary, Pre-Mortem, and Dependency tests. Ignis actively tries to break its own conclusions.
 
 **Structural markers**: Six markers (`[VERDICT]`, `[TRADE-OFF]`, `[RISK]`, `[ASSUMPTION]`, `[CONSTRAINT]`, `[REVERSAL-CONDITION]`) transform reasoning from prose into auditable decision intelligence.
 
@@ -107,17 +89,17 @@ F ──▶ O ──▶ R ──▶ G ──┬──▶ E (gates pass)
          └──────┬───────┬───────┬───────┬───────┬───────────┘
                 │       │       │       │       │
          ┌──────▼──┐ ┌──▼───┐ ┌▼──────┐ ┌▼─────┐ ┌▼────────┐
-         │ SPECTRA │ │APIVR-│ │ ATLAS │ │Scribe│ │ Reasoner │
+         │ SPECTRA │ │APIVR-│ │ Locke │ │Orran │ │  Ignis   │
          │ Planner │ │  Δ   │ │ Scout │ │      │ │          │
          │         │ │Coder │ │       │ │      │ │          │
          └─────────┘ └──────┘ └───────┘ └──────┘ └──────────┘
            Plans      Builds   Explores   Writes   Decides
 ```
 
-The Reasoner is invoked when:
+Ignis is invoked when:
 - SPECTRA encounters a decision it can't resolve with planning methodology alone
 - APIVR-Δ hits a design fork that requires deliberation before implementation
-- ATLAS produces a scout report that raises more questions than it answers
+- Locke produces a scout report that raises more questions than it answers
 - Multiple agents produce conflicting recommendations
 - A human needs a structured assessment before committing to an irreversible path
 
@@ -135,7 +117,7 @@ See [DESIGN-RATIONALE.md](DESIGN-RATIONALE.md) for the full mapping of research 
 
 ---
 
-*Reasoner*
+*Ignis*
 
 <!-- eiis-v3-package:start -->
 ## EIIS v3 package

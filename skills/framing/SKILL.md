@@ -1,6 +1,6 @@
 ---
-name: forge-framing
-description: Governs problem decomposition and constraint extraction during the FORGE Frame phase. Use when the Reasoner enters Phase F to extract the core decision, classify its type, map hard/soft constraints, set deliberation depth, and declare success criteria before any hypothesis work begins.
+name: ignis-framing
+description: Governs problem decomposition and constraint extraction during the FORGE Frame phase. Use when Ignis enters Phase F to extract the core decision, classify its type, map hard/soft constraints, set deliberation depth, and declare success criteria before any hypothesis work begins.
 metadata:
   methodology: FORGE
   phase: F
@@ -8,7 +8,7 @@ metadata:
 
 # Framing Methodology
 
-Loaded during the Frame phase. Governs how the Reasoner decomposes problems into tractable decision structures.
+Loaded during the Frame phase. Governs how Ignis decomposes problems into tractable decision structures.
 
 ## When to use
 
@@ -23,7 +23,7 @@ verdicts, known constraints, and recurring deliberation patterns for this projec
 
 ```
 mcp__crystalium__recall(
-  scope    = { project: <cwd-project>, agent_class_visibility: "forge" },
+  scope    = { project: <cwd-project>, agent_class_visibility: "ignis" },
   query    = <the decision question being framed>,
   k        = 5,
   layers   = ["semantic", "episodic", "procedural"]
@@ -33,10 +33,10 @@ mcp__crystalium__recall(
 Fold relevant hits (prior verdicts on related decisions, reversal conditions that
 have already fired, recurring constraint patterns) into the evidence inventory
 before Step 1 below. Prior deliberation outputs surface at T1 episodic, making
-prior FORGE verdicts directly reusable.
+prior Ignis verdicts directly reusable.
 
 **Graceful skip:** if `mcp__crystalium__*` tools are unavailable (CRYSTALIUM not
-installed), proceed without memory — never hard-fail. FORGE is EIIS-standalone-
+installed), proceed without memory — never hard-fail. Ignis is EIIS-standalone-
 conformant and works without CRYSTALIUM.
 
 See `PERSONA.md` §"Memory pre-flight" for the always-loaded note. See `SPEC.md §9`
@@ -124,7 +124,7 @@ Catalog every piece of provided context before reasoning:
 
 | ID | Source | Type | Relevance | Reliability |
 |----|--------|------|-----------|-------------|
-| E1 | ATLAS scout-report.md | Scout report | Direct | H — evidence-anchored |
+| E1 | Locke scout-report.md | Scout report | Direct | H — evidence-anchored |
 | E2 | User-provided benchmark data | Performance data | Direct | M — methodology unstated |
 | E3 | Team Slack discussion | Stakeholder position | Contextual | L — informal, may be outdated |
 | E4 | SPECTRA spec v2 | Planning artifact | Direct | H — verified through SPECTRA gates |
@@ -151,4 +151,4 @@ Claims built on L-reliability evidence must carry `[ASSUMPTION]` markers.
 
 ---
 
-*Reasoner — Framing Skill*
+*Ignis — Framing Skill*
